@@ -1,0 +1,10 @@
+"""Historical reconstruction record: Gemi/data/memories/saved/chloe.sh."""
+RECORD = {
+ "source_path":"Gemi/data/memories/saved/chloe.sh","source_blob_sha":"36b2eda53b9ab4acecda9d5c59c4f6bad66606f2","source_revision":"01f310af2160ffc4573ba1d66cdc46a8e3818135",
+ "representation_type":"historical_record","evidence_status":"verified_from_source","executable":False,
+ "role":"Archived comprehensive Termux launcher for Chloe and Astral Bloom.",
+ "startup_sequence":["exports SPACES=416 despite describing 464 as 416 core + 48 auxiliary","creates symlink to llama-cli","starts multiple background Python substrates using pgrep checks","reads memories row count from SQLite","compiles prompt from identity/master context/draft index/tracking chart/conversation tail","launches Gemi/chloe_cli.py with LLAMA_THREADS=4"],
+ "relationships":["This archived launcher starts chloe_os, chloe_threads, chloe_brain, chloe_perception, chloe_reminders, chloe_comms, chloe_llm_engine, orchestrator, cognitive_kernel and astral_substrate_bridge.","The active Gemi/chloe.sh file is a much shorter bootstrap that imports AstralKernel and exits; this archived launcher is a distinct and much more complete runtime plan."],
+ "source_observations":["Several launched scripts are one-shot or do not implement a persistent main loop; launching them as background substrates does not make them long-running services.","chloe_comms.py exits with usage output when launched without arguments.","core/orchestrator.py only instantiates the orchestrator in its __main__ block; run_observer_loop is not called.","cognitive_kernel.py instantiates a global kernel but does not run a service loop.","The launcher points to Gemi/chloe_cli.py, whereas the inspected CLI is at Gemi/src/chloe/core/chloe_cli.py; the path may be stale or rely on a duplicate file not yet confirmed.","The launcher starts both chloe_brain and chloe_llm_engine as readers of the same user_input.txt, creating potential input-consumer races."],
+ "purpose":"Preserve the archived launch topology as historical evidence rather than treating it as the active entry point."
+}
