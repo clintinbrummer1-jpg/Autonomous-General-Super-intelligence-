@@ -1,0 +1,11 @@
+"""Reconstruction record: Gemi/core/substrate/logic_foundation.py."""
+RECORD = {
+ "source_path":"Gemi/core/substrate/logic_foundation.py","source_blob_sha":"4c8d56fd77e3855331eeefa28c42d395283c9252","source_revision":"01f310af2160ffc4573ba1d66cdc46a8e3818135",
+ "representation_type":"behavioural_model","evidence_status":"verified_from_source","executable":False,
+ "classes":{"AdaptiveState":{"fields":["state_index","is_initiate=(index==1)","is_adaptive=(index>1)","context_derivative=0.0"]},"SubstrateFoundation":{"constants":{"total_spaces":464,"logical_spaces":208,"temporal_spaces":208,"unity_constant":1.0},"method":"resolve_adaptive_bridge hashes previous_key + state index + bridge label with SHA-256"},"SequentialKeyLayering":{"generate_layered_key":"SHA-256 initial string, then five successive SHA-256 layers keyed by each state's state_index","stack_weighted_values":"arithmetic mean of manual_initiate and subdermal_initiate"}},
+ "dependencies":["hashlib","typing.List","typing.Dict","typing.Any"],
+ "relationships":["AstralKernel constructs SubstrateFoundation and calls SequentialKeyLayering.generate_layered_key with five AdaptiveState instances.","Stem/Base/Conscious builders and UnifiedMatrix define a 464-ID space set."],
+ "source_observations":["The module docstring says it understands a 416-space tensor, while total_spaces is set to 464.","logical_spaces + temporal_spaces equals 416 (208 + 208), not 464.","generate_layered_key hashes values into a deterministic digest; it does not encode a demonstrated high-dimensional pointer or transfer semantics.","resolve_adaptive_bridge is defined but no caller was found in the inspected AstralKernel file.","context_derivative is initialized but not used in this module."],
+ "unresolved_questions":["Is 416 an earlier architecture count or an intended subset?","What is the intended relation between 464 total spaces and the 416 logical/temporal subtotal?","Does downstream code consume the generated hash as a key, identifier, or merely a token?"],
+ "purpose":"Record the actual hashing and state-layering implementation and preserve the 416-versus-464 inconsistency for cross-reference."
+}
