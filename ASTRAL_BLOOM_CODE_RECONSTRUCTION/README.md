@@ -43,3 +43,18 @@ Each generated file must identify:
 - whether generated code is executable or descriptive only.
 
 The reconstruction must not be presented as a fully validated implementation of Astral Bloom, NNAD, Chloe, Gemi, or quantum hardware integration until the corresponding evidence has been independently checked.
+
+
+## Reconstruction progress
+
+Source-level reconstruction batches 001–007 have been completed and documented in `00_PROJECT_MANIFEST/`.
+
+- 51 additional source-file representations added across the seven batches.
+- Architecture, kernels, engines, orchestration, Chloe runtime, hardware bridges, memory persistence, NNAD and PICF-DAL have been examined.
+- Source identity is recorded per representation, using the source revision and blob SHA where available.
+- Parallel architecture versions and count discrepancies are intentionally preserved.
+- The original `main` branch remains unchanged.
+
+Latest verified comparison at this update: reconstruction branch is ahead of `main` by 86 commits, with 69 changed files in the comparison. This count includes the initial reconstruction workspace, batch reports and file representations; it is not a count of completed source files in the original 1,026-entry inventory.
+
+Next phase: establish the versioned architecture map, inspect the remaining PICF-DAL/NNAD source specifications and trace runtime entry points before proposing implementation changes.
