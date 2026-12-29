@@ -38,4 +38,4 @@ The registry is an isolated SQLite prototype, not an authorization service or ta
 
 ## Verification
 
-The full proposed test suite is run by the existing GitHub Actions workflow, which discovers all `test_*.py` modules. Record the actual run outcome in this report after the workflow completes; do not treat committed tests as passing evidence.
+The expanded GitHub Actions workflow completed successfully on Python 3.11. The run for commit `96c421317b0caa08409e68de7b4e805aeae6e955` completed with conclusion `success`; its test log reports **31 tests run, OK**. This verifies the isolated proposed unit tests in the CI environment. It does not establish integration with the existing Gemi/Chloe runtime or validate cross-store packet/state references.
