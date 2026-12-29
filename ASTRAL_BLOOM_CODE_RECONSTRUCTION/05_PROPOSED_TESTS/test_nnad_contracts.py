@@ -86,11 +86,11 @@ class SequentialPacketTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             replace(packet, integrity_digest="0" * 64)
 
-    def test_tampered_payload_detected_by_recalculation(self):
+    def test_tampered_payload_rejected_with_original_digest(self):
         packet = example_packet()
         changed_layer = replace(packet.response, value={"changed": True})
-        changed_packet = replace(packet, response=changed_layer)
-        self.assertNotEqual(packet.integrity_digest, changed_packet.integrity_digest)
+        with self.assertRaises(ContractError):
+            replace(packet, response=changed_layer)
 
     def test_wrong_profile_target_rejected(self):
         with self.assertRaises(ContractError):
@@ -113,7 +113,8 @@ class SequentialPacketTests(unittest.TestCase):
     def test_non_json_layer_value_rejected(self):
         layers = example_layers()
         provenance = Provenance("unit-test", "record-2", "2026-12-29T00:00:00Z")
-        layers["response"] = LayerPayload({"not-json": object()}, provenance)
+        with self.assertRaises(ContractError):
+            layers["response"] = LayerPayload({"not-json": object()}, provenance)
         with self.assertRaises(ContractError):
             make_packet(
                 packet_id="packet-4", sequence_id="seq-4",
