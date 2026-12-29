@@ -1,0 +1,17 @@
+{
+  "project": "Astral Bloom Code Reconstruction",
+  "source_repository": "https://github.com/clintinbrummer1-jpg/Autonomous-General-Super-intelligence-",
+  "source_branch": "main",
+  "source_commit": "01f310af2160ffc4573ba1d66cdc46a8e3818135",
+  "reconstruction_branch": "astral-bloom-code-reconstruction",
+  "created_utc": "2026-12-29",
+  "purpose": "Create a file-by-file, traceable code-native representation of the source repository.",
+  "constraints": [
+    "Do not modify original source files.",
+    "Do not reproduce secret values.",
+    "Distinguish source facts from interpretation and inference.",
+    "Represent opaque binary assets by metadata unless safely inspectable.",
+    "Record every source path, blob SHA, representation type, and confidence/status."
+  ],
+  "initial_state": "Workspace bootstrap; file-level reconstruction is pending."
+}
