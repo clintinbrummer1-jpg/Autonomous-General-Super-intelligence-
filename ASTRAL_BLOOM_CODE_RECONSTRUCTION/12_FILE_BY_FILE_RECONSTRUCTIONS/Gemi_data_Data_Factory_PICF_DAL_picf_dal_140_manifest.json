@@ -1,0 +1,9 @@
+"""Reconstruction record: Gemi/data/Data_Factory/PICF-DAL/picf_dal_140_manifest.json."""
+RECORD = {
+ "source_path":"Gemi/data/Data_Factory/PICF-DAL/picf_dal_140_manifest.json","source_blob_sha":"ec5abb7fec66f5ae2a6b678fa8d119f07596e0a2","source_revision":"01f310af2160ffc4573ba1d66cdc46a8e3818135",
+ "representation_type":"historical_record","evidence_status":"verified_from_source","executable":False,
+ "fields":{"project_name":"PICF-DAL-140","status":"Level 2: Base Build Integration","current_build":"Spaces 49-144 (Base Build)","current_checkpoint":81,"days_active":14,"counts":{"prompts":140,"cognitive_spaces":52,"principalities":51,"logical_tensor":208}},
+ "relationships":["Consumed by picf_dal_controller.py.","Its 52/51/208 counts are distinct from 416 and 464 infrastructure declarations."],
+ "source_observations":["The manifest records a static checkpoint and status; it does not itself prove the training questions were completed or model parameters changed."],
+ "purpose":"Preserve the 140-point PICF-DAL programme metadata and its architectural count set."
+}
