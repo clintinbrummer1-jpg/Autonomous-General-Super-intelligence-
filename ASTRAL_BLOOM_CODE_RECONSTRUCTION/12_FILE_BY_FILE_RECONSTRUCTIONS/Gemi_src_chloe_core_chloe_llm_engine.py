@@ -1,0 +1,13 @@
+"""Reconstruction record: Gemi/src/chloe/core/chloe_llm_engine.py."""
+RECORD = {
+ "source_path":"Gemi/src/chloe/core/chloe_llm_engine.py","source_blob_sha":"2c157db989245cc6e39e90eb74621de7a63b167c","source_revision":"01f310af2160ffc4573ba1d66cdc46a8e3818135",
+ "representation_type":"behavioural_model","evidence_status":"verified_from_source","executable":False,
+ "class":"ChloeLLMEngine","inference_backends":["LiteRTInference (first .tflite file found)","Transformers AutoProcessor + AutoModelForCausalLM fallback"],
+ "methods":{"load_model":"lists LiteRT model directory; uses first .tflite if present, otherwise loads Transformers model from ROOT_DIR","generate_response":"builds identity prompt from CHLOE.md and master context; obtains conversation history; uses LiteRT prompt with history or Transformers messages without history; generates up to 256 tokens on CPU","process_tools":"parses CALL/SMS/CALENDAR/NOTIFY response lines and invokes chloe_comms.py via subprocess","speak":"filters tool lines and launches speech script","run_loop":"polls user_input.txt every 2 seconds and processes new content"},
+ "dependencies":["torch","transformers","chloe_litert_wrapper.LiteRTInference","subprocess","json","time"],
+ "relationships":["Used by UnifiedAutonomyScheduler.","Alternative to the llama.cpp HTTP inference path in chloe_cli.py.","Tool commands can invoke phone calls, SMS, calendar and notifications."],
+ "source_observations":["load_model calls os.listdir(LITERT_MODEL_DIR) before checking that the directory exists; a missing directory raises before the Transformers fallback try block.","get_conversation_history is loaded but the Transformers messages array contains only system and current user messages; history is included only in the LiteRT prompt path.","The model-generated tool command lines are executed automatically; no user confirmation or authorization policy is implemented in this class.","No confidence check, structured schema validation or recipient allowlist is applied to parsed tool commands.","The engine's device is hard-coded to CPU.","The configured MODEL_PATH is the Gemi directory; this file does not select a specific model file for Transformers loading."],
+ "security_review_required":True,
+ "unresolved_questions":["Which LiteRT wrapper/model versions are expected?","Where is the command authorization layer for CALL and SMS?","Is this engine actively used in production, or is it a parallel runtime prototype?"],
+ "purpose":"Represent Chloe's direct LiteRT/Transformers inference runtime and its automated tool-command dispatch."
+}
