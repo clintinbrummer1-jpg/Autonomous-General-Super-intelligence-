@@ -53,3 +53,12 @@ The sequence now has a testable proposed boundary:
 **Sequential Packet reference → Temporal State → Anchor Post → PICF-DAL path registration/feedback.**
 
 The next necessary layer is evidence-based evaluation: compare candidate reasoning with original intent and supporting evidence, preserve user feedback separately from automated evaluation, and define idempotent durable feedback transactions before claiming a complete learning loop.
+
+
+## Verification update
+
+The first expanded CI attempt exposed a test-boundary gap: the adapter delegated score validation to the engine, while the test double did not enforce the engine's range check. The adapter was hardened to validate numeric, non-boolean scores in [-1, 1] and rationale type before delegation.
+
+The subsequent GitHub Actions run completed successfully on Python 3.11: **37 tests run, OK**. Run: https://github.com/clintinbrummer1-jpg/Autonomous-General-Super-intelligence-/actions/runs/52552574184
+
+This confirms the proposed adapter's structural validation and delegation tests. It does not establish production integration, exactly-once feedback, independent semantic evaluation or language-model training.
