@@ -97,6 +97,10 @@ class PICFDALContextAdapter:
                        score: float, rationale: str = "", source: str = "user"):
         if source not in FEEDBACK_SOURCES:
             raise ContractError(f"source must be one of {FEEDBACK_SOURCES}")
+        if isinstance(score, bool) or not isinstance(score, (int, float)) or not -1.0 <= score <= 1.0:
+            raise ContractError("score must be a number between -1 and 1")
+        if not isinstance(rationale, str):
+            raise ContractError("rationale must be a string")
         self._resolve_context(anchor_id=anchor_id, temporal_state_id=temporal_state_id,
                               source_packet_id=source_packet_id)
         path = self.feedback_engine.get_path(path_id)
