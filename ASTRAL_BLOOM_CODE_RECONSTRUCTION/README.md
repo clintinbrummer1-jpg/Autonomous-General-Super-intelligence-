@@ -1,0 +1,45 @@
+# Astral Bloom — Code Reconstruction
+
+This directory is a parallel, traceable, code-native representation of the source repository.
+
+## Ground rules
+
+- The original project files are not modified by this reconstruction.
+- Every representation records its exact source path and, where available, source blob SHA.
+- A representation is an interpretation, not a replacement for the source.
+- Never claim runtime behaviour that the source does not establish.
+- Separate implemented behaviour, experimental behaviour, conceptual specifications, historical records, and opaque assets.
+- Preserve contradictions and uncertainty as explicit findings rather than silently resolving them.
+- Do not copy credentials, tokens, private keys, or secret values into this workspace. Secret-bearing files receive metadata-only representations.
+- Binary assets receive structural/metadata descriptions unless their contents can be safely and meaningfully inspected.
+
+## Representation types
+
+1. `faithful_translation` — behaviour translated from inspectable source code.
+2. `behavioural_model` — a model of observable or specified behaviour, with assumptions stated.
+3. `conceptual_specification` — a machine-readable representation of an idea or design.
+4. `historical_record` — a structured representation of dated project history or discussion.
+5. `asset_metadata` — metadata for a binary, external, or otherwise opaque asset.
+6. `security_redacted` — metadata-only treatment for a file that may contain secrets.
+
+## Status vocabulary
+
+- `verified_from_source`
+- `partially_verified`
+- `specification_only`
+- `historical_only`
+- `opaque_asset`
+- `redacted_for_security`
+- `needs_review`
+
+## Traceability
+
+Each generated file must identify:
+- source repository and source path;
+- source revision and blob SHA when available;
+- the method used to interpret the source;
+- claims supported by source content;
+- assumptions, ambiguities, and unresolved questions;
+- whether generated code is executable or descriptive only.
+
+The reconstruction must not be presented as a fully validated implementation of Astral Bloom, NNAD, Chloe, Gemi, or quantum hardware integration until the corresponding evidence has been independently checked.
