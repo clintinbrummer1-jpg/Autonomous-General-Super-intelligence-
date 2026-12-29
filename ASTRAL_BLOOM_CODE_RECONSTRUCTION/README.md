@@ -57,4 +57,4 @@ Source-level reconstruction batches 001–007 have been completed and documented
 
 Latest verified comparison at this update: reconstruction branch is ahead of `main` by 86 commits, with 69 changed files in the comparison. This count includes the initial reconstruction workspace, batch reports and file representations; it is not a count of completed source files in the original 1,026-entry inventory.
 
-Next phase: establish the versioned architecture map, inspect the remaining PICF-DAL/NNAD source specifications and trace runtime entry points before proposing implementation changes.
+Versioned architecture and runtime relationship map: see `00_PROJECT_MANIFEST/versioned_architecture_and_runtime_map.md`. Next phase: inspect the remaining PICF-DAL/NNAD source specifications, trace unresolved runtime entry points and build a source-priority backlog before proposing implementation changes.
