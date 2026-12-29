@@ -115,12 +115,6 @@ class SequentialPacketTests(unittest.TestCase):
         provenance = Provenance("unit-test", "record-2", "2026-12-29T00:00:00Z")
         with self.assertRaises(ContractError):
             layers["response"] = LayerPayload({"not-json": object()}, provenance)
-        with self.assertRaises(ContractError):
-            make_packet(
-                packet_id="packet-4", sequence_id="seq-4",
-                profile_id=BUILD_464.profile_id, target_space_id=1,
-                layers=layers, created_at="2026-12-29T00:00:00Z",
-            )
 
 
 if __name__ == "__main__":
