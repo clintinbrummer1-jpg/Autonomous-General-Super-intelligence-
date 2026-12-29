@@ -1,0 +1,12 @@
+"""Reconstruction record: Gemi/core/cognitive_engine_v2.py."""
+RECORD = {
+ "source_path":"Gemi/core/cognitive_engine_v2.py","source_blob_sha":"03531dccce5a2abfbf032421747fa8aeb4e8d477","source_revision":"01f310af2160ffc4573ba1d66cdc46a8e3818135",
+ "representation_type":"behavioural_model","evidence_status":"verified_from_source","executable":False,
+ "classes":{"ProcessingSpace":{"fields":["space_id","level","current_sequence_key"],"rote_process":"async method sleeps 5ms then hashes input key, space ID and current time"},"AstralBloomEngine":{"total_spaces":416,"space_allocation":{"Stem":[0,119],"Base":[120,279],"Conscious":[280,415]},"counts":{"Stem":120,"Base":160,"Conscious":136}}},
+ "methods":{"memory_reasoning_cycle":"creates one coroutine per space and awaits asyncio.gather, then quantizes outputs","_quantized_expansion":"concatenates last ten gathered keys and SHA-256 hashes the concatenation","query_local_model":"runs model_path --prompt prompt via subprocess.run and returns stdout or an error string"},
+ "dependencies":["asyncio","subprocess","time","hashlib"],
+ "relationships":["Separate 416-space generation from the 464-space UnifiedMatrix and cognitive_engine implementations.","Uses a local Gemma CLI concept but has no direct dependency on the other kernel classes."],
+ "source_observations":["416 spaces are allocated as 120+160+136, not the 464 builder ranges.","All spaces run concurrently as coroutines, but rote_process includes asyncio.sleep and a time-dependent digest; this is an asynchronous simulation, not demonstrated parallel hardware computation.","Gather preserves input order; the last ten keys correspond to the final ten space IDs.","Default model_path begins with '~'; subprocess list arguments do not perform shell tilde expansion, so the default path may not resolve as intended.","The error handler catches all exceptions and returns a string, which can make a failed model invocation look like a normal result."],
+ "unresolved_questions":["Is the 416 allocation an earlier design or a different model of the architecture?","Should the local model path be expanded or configured externally?","What is the intended quantization or consequential-value mathematics beyond concatenating ten hashes?"],
+ "purpose":"Capture the distinct asynchronous 416-space prototype and its key-generation and local-model invocation behaviour."
+}
