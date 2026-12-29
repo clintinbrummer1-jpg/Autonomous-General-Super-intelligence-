@@ -1,20 +1,39 @@
 """Proposed, isolated NNAD contract primitives.
 
 This module is a reconstruction-branch proposal. It does not replace or modify
-the existing Gemi runtime. It deliberately keeps historical architecture
-profiles separate and provides typed five-layer packets with integrity checks.
+the existing Gemi runtime. Historical architecture profiles remain distinct;
+profile-local segment lookup is not a cross-profile identity mapping.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from hashlib import sha256
 import json
-import math
-from typing import Any, Mapping, Optional, Tuple
+from typing import Any, Mapping, Optional
 
 
 class ContractError(ValueError):
     """Raised when a contract value is malformed or inconsistent."""
+
+
+def _require_nonempty_string(value: Any, field_name: str) -> None:
+    if not isinstance(value, str) or not value.strip():
+        raise ContractError(f"{field_name} must be a non-empty string")
+
+
+def _require_positive_integer(value: Any, field_name: str) -> None:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ContractError(f"{field_name} must be a positive integer")
+
+
+def _canonical_json(value: Any) -> str:
+    try:
+        return json.dumps(
+            value, sort_keys=True, separators=(",", ":"),
+            ensure_ascii=False, allow_nan=False,
+        )
+    except (TypeError, ValueError) as exc:
+        raise ContractError(f"value is not canonical JSON data: {exc}") from exc
 
 
 @dataclass(frozen=True)
@@ -29,17 +48,19 @@ class ArchitectureProfile:
     auxiliary_count: int = 0
 
     def __post_init__(self) -> None:
-        if not self.profile_id.strip():
-            raise ContractError("profile_id must be non-empty")
-        if self.schema_version < 1:
-            raise ContractError("schema_version must be positive")
-        if self.external_id_base not in (0, 1):
+        _require_nonempty_string(self.profile_id, "profile_id")
+        _require_positive_integer(self.schema_version, "schema_version")
+        if isinstance(self.external_id_base, bool) or self.external_id_base not in (0, 1):
             raise ContractError("external_id_base must be 0 or 1")
-        counts = (self.stem_count, self.base_count,
-                  self.conscious_count, self.auxiliary_count)
-        if any(value < 0 for value in counts):
-            raise ContractError("space counts cannot be negative")
-        if sum(counts) != self.declared_space_count:
+        counts = (
+            self.declared_space_count, self.stem_count, self.base_count,
+            self.conscious_count, self.auxiliary_count,
+        )
+        if any(isinstance(value, bool) or not isinstance(value, int) for value in counts):
+            raise ContractError("space counts must be integers")
+        if self.declared_space_count < 1 or any(value < 0 for value in counts[1:]):
+            raise ContractError("declared count must be positive; segment counts cannot be negative")
+        if sum(counts[1:]) != self.declared_space_count:
             raise ContractError("declared_space_count must equal segment counts")
 
     @property
@@ -59,6 +80,22 @@ class ArchitectureProfile:
                 f"range [{self.first_id}, {self.last_id}]"
             )
         return space_id
+
+    def segment_for_id(self, space_id: int) -> str:
+        """Return this profile's declared segment; makes no cross-profile claim."""
+        self.validate_space_id(space_id)
+        offset = space_id - self.external_id_base
+        boundaries = (
+            ("stem", self.stem_count),
+            ("base", self.base_count),
+            ("conscious", self.conscious_count),
+            ("auxiliary", self.auxiliary_count),
+        )
+        for segment_name, count in boundaries:
+            if offset < count:
+                return segment_name
+            offset -= count
+        raise ContractError("space ID did not resolve to a declared segment")
 
 
 # Historical declarations are intentionally represented as separate profiles.
@@ -86,8 +123,9 @@ class Provenance:
 
     def __post_init__(self) -> None:
         for name in ("source_component", "source_record_id", "source_timestamp"):
-            if not getattr(self, name).strip():
-                raise ContractError(f"{name} must be non-empty")
+            _require_nonempty_string(getattr(self, name), name)
+        if self.transformation_id is not None:
+            _require_nonempty_string(self.transformation_id, "transformation_id")
 
 
 @dataclass(frozen=True)
@@ -97,9 +135,9 @@ class LayerPayload:
     revision: int = 1
 
     def __post_init__(self) -> None:
-        if self.revision < 1:
-            raise ContractError("layer revision must be positive")
-        # Validate JSON compatibility at construction time.
+        _require_positive_integer(self.revision, "layer revision")
+        if not isinstance(self.provenance, Provenance):
+            raise ContractError("provenance must be a Provenance instance")
         _canonical_json(self.value)
 
 
@@ -110,16 +148,6 @@ LAYER_NAMES = (
     "contextual_rebuild",
     "response",
 )
-
-
-def _canonical_json(value: Any) -> str:
-    try:
-        return json.dumps(
-            value, sort_keys=True, separators=(",", ":"),
-            ensure_ascii=False, allow_nan=False,
-        )
-    except (TypeError, ValueError) as exc:
-        raise ContractError(f"value is not canonical JSON data: {exc}") from exc
 
 
 @dataclass(frozen=True)
@@ -140,10 +168,14 @@ class SequentialPacket:
 
     def __post_init__(self) -> None:
         for name in ("packet_id", "sequence_id", "profile_id", "created_at"):
-            if not getattr(self, name).strip():
-                raise ContractError(f"{name} must be non-empty")
+            _require_nonempty_string(getattr(self, name), name)
+        _require_positive_integer(self.schema_version, "schema_version")
         if self.schema_version != 1:
             raise ContractError("unsupported packet schema_version")
+        if self.parent_packet_id is not None:
+            _require_nonempty_string(self.parent_packet_id, "parent_packet_id")
+        if not isinstance(self.integrity_digest, str):
+            raise ContractError("integrity_digest must be a string")
         profile = PROFILES.get(self.profile_id)
         if profile is None:
             raise ContractError(f"unknown architecture profile: {self.profile_id}")
@@ -199,6 +231,8 @@ def make_packet(
     target_space_id: int, layers: Mapping[str, LayerPayload],
     created_at: str, parent_packet_id: Optional[str] = None,
 ) -> SequentialPacket:
+    if not isinstance(layers, Mapping):
+        raise ContractError("layers must be a mapping")
     missing = set(LAYER_NAMES) - set(layers)
     extra = set(layers) - set(LAYER_NAMES)
     if missing or extra:
