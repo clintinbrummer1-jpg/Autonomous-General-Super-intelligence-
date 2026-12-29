@@ -1,0 +1,15 @@
+"""Reconstruction record: Gemi/core/orchestrator.py."""
+RECORD = {
+ "source_path":"Gemi/core/orchestrator.py","source_blob_sha":"233b5d3f3fa35b432fe7eba053bc384b6f4ce861","source_revision":"01f310af2160ffc4573ba1d66cdc46a8e3818135",
+ "representation_type":"behavioural_model","evidence_status":"verified_from_source","executable":False,
+ "class":"AstralBloomOrchestrator",
+ "configuration":{"MAX_RAM_USAGE":7168,"NUM_SPACES":464,"BASE_MODEL_PATH":"Termux absolute path to Gemma GGUF"},
+ "components":["UnifiedMatrix","SubstrateFoundation","TemporalReconstructionEngine","SpatialProcessManager"],
+ "methods":{"generate_path_key":"hashes initiate_data through AdaptiveState indices 1..5","process_subdermal_momentum":"infinite polling loop over sequence_key_vault; computes target, optionally reconstructs temporal key, routes it","calculate_consequential_target":"Python hash(key) modulo 464","route_key":"sends fixed payload data='sequence_data_packet', momentum=1.5 to SpatialProcessManager","picfdal_injection":"applies literal mistake_pattern to intended_pattern replacement, appends to observer_context, calls force_conscious_refresh","force_conscious_refresh":"pass","observe_internal_state":"pass","run_observer_loop":"starts daemon thread for process_subdermal_momentum and prints active message"},
+ "dependencies":["threading","collections.deque","core.architecture.unified_matrix","core.substrate.logic_foundation","core.temporal.reconstruction_engine","core.spatial_process_manager"],
+ "relationships":["Coordinates UnifiedMatrix and SpatialProcessManager; this is the clearest orchestration path linking architecture, temporal reconstruction and spatial routing.","Uses TemporalReconstructionEngine for temporal spaces."],
+ "source_observations":["UnifiedMatrix IDs are 1..464, but calculate_consequential_target returns 0..463; ID 0 is invalid and ID 464 is never selected.","Python's built-in hash is process-randomized by default for strings, so targets can vary between interpreter runs.","process_subdermal_momentum never removes or marks processed vault entries, so populated entries are routed repeatedly on every loop iteration.","The shown class never populates sequence_key_vault; no producer is defined in this file.","force_conscious_refresh and observe_internal_state are unimplemented pass statements.","The observer thread is daemonized and no stop mechanism or join lifecycle is defined.","MAX_RAM_USAGE and BASE_MODEL_PATH are declared but not used in the shown methods."],
+ "potential_risks":["Repeated routing can create unbounded repeated work once the vault is populated.","Target indexing mismatch can cause a failed lookup for target 0.","A tight loop can repeatedly process entries without delay when the vault is non-empty."],
+ "unresolved_questions":["Which component writes sequence_key_vault?","Should target IDs be 1-based or should the matrix be 0-based?","What should conscious refresh and internal observation actually do?"],
+ "purpose":"Document the intended central control loop and its current routing, feedback and lifecycle gaps."
+}
