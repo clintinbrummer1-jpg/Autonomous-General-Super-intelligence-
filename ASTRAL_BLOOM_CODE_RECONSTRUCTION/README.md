@@ -47,9 +47,9 @@ The reconstruction must not be presented as a fully validated implementation of 
 
 ## Reconstruction progress
 
-Source-level reconstruction batches 001–008 have been completed and documented in `00_PROJECT_MANIFEST/`.
+Source-level reconstruction batches 001–009 have been completed and documented in `00_PROJECT_MANIFEST/`.
 
-- 57 additional source-file representations added across the eight batches.
+- 64 additional source-file representations added across the eight batches.
 - Architecture, kernels, engines, orchestration, Chloe runtime, hardware bridges, memory persistence, NNAD and PICF-DAL have been examined.
 - Source identity is recorded per representation, using the source revision and blob SHA where available.
 - Parallel architecture versions and count discrepancies are intentionally preserved.
@@ -57,4 +57,4 @@ Source-level reconstruction batches 001–008 have been completed and documented
 
 Latest verified comparison at this update: reconstruction branch is ahead of `main` by 96 commits, with 77 changed files in the comparison. This count includes the initial reconstruction workspace, batch reports and file representations; it is not a count of completed source files in the original 1,026-entry inventory.
 
-Versioned architecture and runtime relationship map: see `00_PROJECT_MANIFEST/versioned_architecture_and_runtime_map.md`. Batch 008 adds NNAD v2, the five-layer sequential-key protocol, the quantum-to-classical transition specification, anchor-enhanced PICF-DAL methodology and the 12-section training manifest. Next phase: trace concrete sequential-key, anchor-post and PICF-DAL runtime call sites, then build an integration contract and test backlog before proposing implementation changes.
+Versioned architecture and runtime relationship map: see `00_PROJECT_MANIFEST/versioned_architecture_and_runtime_map.md`. Batch 008 adds NNAD v2, the five-layer sequential-key protocol, the quantum-to-classical transition specification, anchor-enhanced PICF-DAL methodology and the 12-section training manifest. Batch 009 traces the orchestrator, temporal engine, Chloe/Sovereign bridges, spatial gate and environmental anchor implementation. Next phase: define the canonical state/key/anchor contracts and build an integration test backlog before proposing implementation changes.
