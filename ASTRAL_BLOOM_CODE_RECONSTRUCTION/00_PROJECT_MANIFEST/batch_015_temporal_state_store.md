@@ -34,7 +34,7 @@ The new unittest file covers initial creation/read, transition history, revision
 
 ## Verification status
 
-The code and tests are committed, but no passing test result is claimed until the expanded workflow is observed completing successfully. The workflow change should cause both test modules to be discovered on the reconstruction branch.
+The first expanded CI attempt discovered both test modules and ran 21 tests, but two test-harness assertions were incorrectly scoped/expressed. Those assertions were corrected in follow-up commits. The subsequent GitHub Actions run completed successfully: **21 tests passed, 0 failures**. Run 8, head commit `02678263b54af3b82242e2c15a5ea0cbb22e1667`, completed with conclusion `success`. This verifies the isolated unit tests in GitHub's Python 3.11 runner; it does not establish integration with the original Gemi/Chloe runtime or production deployment.
 
 ## Next boundary
 
